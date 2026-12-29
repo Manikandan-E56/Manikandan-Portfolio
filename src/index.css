@@ -1,263 +1,165 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", sans-serif;
-  --font-mono: "Fira Code", monospace;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-primary: #7c3aed;
-  --color-primary-dark: #5b21b6;
-  --color-primary-light: #a78bfa;
-
-  --color-secondary: #06b6d4;
-  --color-secondary-dark: #0891b2;
-  --color-secondary-light: #67e8f9;
-
-  --color-dark: #050816;
-  --color-dark-card: #0d1224;
-  --color-dark-text: #e2e8f0;
-  --color-dark-muted: #8892b0;
+  --color-obsidian: #07090e;
+  --color-surface: #0c1018;
+  --color-surface-elevated: #121826;
+  --color-accent: #6366f1;
+  --color-accent-light: #818cf8;
+  --color-cyan-accent: #22d3ee;
 }
 
 :root {
   color-scheme: dark;
 }
 
-/* ─── Base ─── */
-body {
-  background-color: #050816;
-  color: #e2e8f0;
-  font-family: "DM Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+html {
+  scroll-behavior: smooth;
+  background-color: #07090e;
 }
 
-/* ─── Custom Scrollbar ─── */
+body {
+  background-color: #07090e;
+  color: #f4f6fb;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  selection-background-color: rgba(99, 102, 241, 0.35);
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050816;
+  background: #07090e;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7c3aed, #06b6d4);
+  background: rgba(148, 163, 184, 0.25);
   border-radius: 9999px;
 }
-
-/* ─── Smooth Scroll ─── */
-html {
-  scroll-behavior: smooth;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.55);
 }
 
-/* ─── Glassmorphism ─── */
-.glass {
-  background: rgba(13, 18, 36, 0.6);
+/* Architectural Grid & Dot Pattern */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Modern Bento Surface Card */
+.bento-card {
+  background: linear-gradient(180deg, rgba(16, 22, 36, 0.72) 0%, rgba(11, 15, 25, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 12px 32px -12px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.glass-strong {
-  background: rgba(13, 18, 36, 0.85);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(124, 58, 237, 0.2);
+.bento-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -16px rgba(0, 0, 0, 0.75);
 }
 
-/* ─── Neon Text ─── */
-.neon-text {
-  background: linear-gradient(135deg, #a78bfa, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.neon-text-violet {
-  background: linear-gradient(135deg, #7c3aed, #a78bfa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Shimmer Border ─── */
-.shimmer-border {
+/* Primary CTA Button */
+.btn-primary {
   position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.shimmer-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.6), rgba(6, 182, 212, 0.6), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 3s linear infinite;
-  border-radius: inherit;
-  z-index: 0;
-}
-.shimmer-border > * {
-  position: relative;
-  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  border: 1px solid rgba(165, 180, 252, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 25px -8px rgba(99, 102, 241, 0.55);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ─── Scroll Progress Bar ─── */
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 16px 32px -8px rgba(99, 102, 241, 0.65);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Scroll Progress Bar */
 #scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
   z-index: 9999;
-  transition: width 0.1s ease;
-  box-shadow: 0 0 10px rgba(124, 58, 237, 0.7);
+  transition: width 0.1s linear;
 }
 
-/* ─── Section Heading Underline ─── */
-.section-heading {
-  position: relative;
-  display: inline-block;
-}
-.section-heading::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #7c3aed, #06b6d4);
-}
-
-/* ─── Card 3D Tilt ─── */
-.tilt-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  transform-style: preserve-3d;
-}
-.tilt-card:hover {
-  transform: perspective(1000px) rotateX(-3deg) rotateY(3deg) translateY(-8px);
-  box-shadow: 0 30px 60px rgba(124, 58, 237, 0.25);
-}
-
-/* ─── Glow Button ─── */
-.btn-glow {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #7c3aed, #06b6d4);
-  border: none;
-  transition: all 0.3s ease;
-}
-.btn-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #06b6d4, #7c3aed);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.btn-glow:hover::before {
-  opacity: 1;
-}
-.btn-glow:hover {
-  box-shadow: 0 0 30px rgba(124, 58, 237, 0.6), 0 0 60px rgba(6, 182, 212, 0.3);
-  transform: translateY(-2px);
-}
-
-/* ─── Input Neon Focus ─── */
-.neon-input {
-  background: rgba(13, 18, 36, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  transition: all 0.3s ease;
-}
-.neon-input:focus {
-  outline: none;
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2), 0 0 20px rgba(124, 58, 237, 0.15);
-}
-.neon-input::placeholder {
-  color: #4a5568;
-}
-
-/* ─── Cursor Glow ─── */
+/* Subtle Ambient Cursor Spotlight */
 #cursor-glow {
   position: fixed;
-  width: 400px;
-  height: 400px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.065) 0%, transparent 65%);
   pointer-events: none;
   z-index: 1;
   transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease;
 }
 
-/* ─── Typewriter Cursor ─── */
-.typewriter-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  background: #06b6d4;
-  margin-left: 2px;
-  vertical-align: middle;
-  animation: blink 1s step-end infinite;
-}
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
 
-/* ─── Sidebar Active Link ─── */
-.sidebar-link.active .sidebar-indicator {
-  opacity: 1;
-  transform: scaleY(1);
-}
-.sidebar-link.active .sidebar-text {
-  color: #a78bfa;
-}
-.sidebar-link.active .sidebar-icon {
-  color: #a78bfa;
-  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.8));
-}
-
-/* ─── Shimmer animation ─── */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-/* ─── Floating animation ─── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-/* ─── Aurora animation ─── */
-@keyframes aurora {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  33% { transform: translate(4%, 8%) scale(1.1); opacity: 0.7; }
-  66% { transform: translate(-4%, 4%) scale(0.95); opacity: 0.4; }
-}
-
-/* ─── Skill Badge ─── */
-.skill-badge {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-.skill-badge::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.skill-badge:hover::before {
-  opacity: 1;
-}
-.skill-badge:hover {
-  border-color: rgba(124, 58, 237, 0.5);
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-  transform: translateY(-4px);
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: #818cf8;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  animation: blink 1s step-end infinite;
 }

@@ -1,14 +1,18 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { HiCheckBadge } from "react-icons/hi2";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  HiCheckBadge,
+  HiOutlineEye,
+  HiOutlineArrowTopRightOnSquare,
+  HiXMark,
+} from "react-icons/hi2";
 import * as pdfjsLib from "pdfjs-dist";
 import PdfjsWorker from "pdfjs-dist/build/pdf.worker?url";
 
 // Point pdfjs to the local bundled worker (works correctly with Vite + pdfjs v5)
 pdfjsLib.GlobalWorkerOptions.workerSrc = PdfjsWorker;
 
-// ── PDF Thumbnail Component ────────────────────────────────────────────────────
+// eslint-disable-next-line react/prop-types
 function PdfThumbnail({ url, color }) {
   const canvasRef = useRef(null);
   const [loading, setLoading] = useState(true);
@@ -24,8 +28,7 @@ function PdfThumbnail({ url, color }) {
         const pdf = await pdfjsLib.getDocument(url).promise;
         const page = await pdf.getPage(1);
 
-        // Fit the page into the card width (approx 400px wide card → scale accordingly)
-        const desiredWidth = 400;
+        const desiredWidth = 420;
         const nativeViewport = page.getViewport({ scale: 1 });
         const scale = desiredWidth / nativeViewport.width;
         const viewport = page.getViewport({ scale });
@@ -46,7 +49,9 @@ function PdfThumbnail({ url, color }) {
     };
 
     render();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [url]);
 
   if (error) return null;
@@ -56,252 +61,280 @@ function PdfThumbnail({ url, color }) {
       {loading && (
         <div
           className="absolute inset-0 flex items-center justify-center"
-          style={{ background: `linear-gradient(135deg, ${color}25, rgba(13,18,36,0.95))` }}
+          style={{
+            background: `linear-gradient(135deg, ${color}18, rgba(12, 16, 24, 0.95))`,
+          }}
         >
           <div
-            className="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin"
-            style={{ borderColor: `${color}60`, borderTopColor: "transparent" }}
+            className="w-7 h-7 rounded-full border-2 border-t-transparent animate-spin"
+            style={{ borderColor: `${color}70`, borderTopColor: "transparent" }}
           />
         </div>
       )}
       <canvas
         ref={canvasRef}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          display: loading ? "none" : "block",
-        }}
+        className="w-full h-full object-cover"
+        style={{ display: loading ? "none" : "block" }}
       />
     </>
   );
 }
 
-// ── Certificate Data ───────────────────────────────────────────────────────────
+const base = import.meta.env.BASE_URL;
+
 const certificates = [
   {
-    image: "./img/java Basic.jpg",
-    title: "Java",
+    image: `${base}img/java Basic.jpg`,
+    title: "Java (Basic)",
     issuer: "HackerRank",
     date: "Aug 2024",
     color: "#ef4444",
-    emoji: "☕",
   },
   {
-    image: "./img/Udemy.jpg",
-    title: "Web Development",
+    image: `${base}img/Udemy.jpg`,
+    title: "Web Development Bootcamp",
     issuer: "Udemy",
     date: "Dec 2024",
     color: "#a855f7",
-    emoji: "🌐",
   },
   {
-    image: "./img/Backend.png",
+    image: `${base}img/Backend.png`,
     title: "Backend Development",
     issuer: "Coursera",
     date: "Mar 2025",
     color: "#06b6d4",
-    emoji: "⚙️",
   },
   {
-    image: "./img/Frontend Developer.png",
-    title: "Frontend Development",
+    image: `${base}img/Frontend Developer.png`,
+    title: "Frontend Development (React)",
     issuer: "HackerRank",
     date: "Mar 2025",
     color: "#f97316",
-    emoji: "🎨",
   },
   {
-    image: "./img/css Basic.png",
-    title: "CSS",
+    image: `${base}img/css Basic.png`,
+    title: "CSS (Basic)",
     issuer: "HackerRank",
     date: "Mar 2025",
     color: "#3b82f6",
-    emoji: "🎭",
   },
   {
-    image: "./img/JavaScript.png",
+    image: `${base}img/JavaScript.png`,
     title: "JavaScript (Intermediate)",
     issuer: "HackerRank",
     date: "Mar 2025",
     color: "#eab308",
-    emoji: "⚡",
   },
   {
-    pdf: `${import.meta.env.BASE_URL}img/Wipro.pdf`,
+    pdf: `${base}img/Wipro.pdf`,
     title: "Wipro TalentNext",
     issuer: "Wipro",
     date: "Jul 2025",
-    color: "#00b4d8",
-    emoji: "🏢",
-    verifyUrl: `${import.meta.env.BASE_URL}img/Wipro.pdf`,
+    color: "#22d3ee",
+    verifyUrl: `${base}img/Wipro.pdf`,
   },
 ];
 
 const issuerColors = {
-  HackerRank: "#00ea64",
-  Udemy: "#a435f0",
-  Coursera: "#0056d2",
-  Wipro: "#00b4d8",
+  HackerRank: "#10b981",
+  Udemy: "#a855f7",
+  Coursera: "#3b82f6",
+  Wipro: "#22d3ee",
 };
 
-// ── Main Component ─────────────────────────────────────────────────────────────
 export default function Certification() {
+  const [selectedCert, setSelectedCert] = useState(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedCert(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
-    <div className="container mx-auto px-6">
-      {/* Header */}
+    <div className="max-w-6xl mx-auto px-6">
+      {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-14"
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.55 }}
+        className="mb-12"
       >
-        <p className="text-sm font-mono uppercase tracking-widest mb-3" style={{ color: "#a78bfa" }}>
-          — Credentials
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-400 mb-3">
+          03 / Credentials
         </p>
-        <h2
-          className="text-4xl lg:text-5xl font-bold section-heading"
-          style={{
-            background: "linear-gradient(135deg, #ffffff, #a78bfa)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          Certifications
-        </h2>
-        <p className="mt-6 max-w-xl mx-auto text-sm" style={{ color: "#8892b0" }}>
-          Achievements and certifications that validate my skills and knowledge.
-        </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Verified Certifications
+          </h2>
+          <p className="text-sm sm:text-base text-slate-400 max-w-md">
+            Industry-recognized certifications validating core frontend,
+            backend, and algorithmic engineering skills.
+          </p>
+        </div>
       </motion.div>
 
       {/* Cards Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certificates.map((cert, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30, scale: 0.93 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.08 }}
-            whileHover={{ y: -8, transition: { duration: 0.2 } }}
-            className="group rounded-2xl overflow-hidden relative"
-            style={{
-              background: "rgba(13, 18, 36, 0.7)",
-              border: "1px solid rgba(255,255,255,0.06)",
-              backdropFilter: "blur(16px)",
-              cursor: "default",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = `${cert.color}40`;
-              e.currentTarget.style.boxShadow = `0 20px 60px ${cert.color}20`;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-              e.currentTarget.style.boxShadow = "none";
-            }}
-          >
-            {/* Top accent bar */}
-            <div
-              className="absolute top-0 left-0 right-0 h-0.5 z-10"
-              style={{ background: `linear-gradient(90deg, ${cert.color}, transparent)` }}
-            />
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {certificates.map((cert, index) => {
+          const issuerColor = issuerColors[cert.issuer] || cert.color;
+          return (
+            <motion.article
+              key={cert.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: index * 0.05 }}
+              className="bento-card rounded-3xl overflow-hidden flex flex-col group"
+            >
+              {/* Preview */}
+              <div className="relative h-48 overflow-hidden bg-slate-900">
+                {cert.image && (
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
 
-            {/* Image / PDF Preview */}
-            <div className="relative h-44 overflow-hidden">
-              {/* Image certificates */}
-              {cert.image && (
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                    e.target.parentNode.style.background = `linear-gradient(135deg, ${cert.color}25, rgba(13,18,36,0.95))`;
+                {cert.pdf && (
+                  <div className="w-full h-full relative overflow-hidden">
+                    <PdfThumbnail url={cert.pdf} color={cert.color} />
+                  </div>
+                )}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1018] via-[#0c1018]/15 to-transparent" />
+
+                {/* Top Accent Line */}
+                <div
+                  className="absolute top-0 left-0 right-0 h-[2px] opacity-80"
+                  style={{
+                    background: `linear-gradient(90deg, ${cert.color}, transparent 75%)`,
                   }}
                 />
-              )}
 
-              {/* PDF certificates — rendered as canvas thumbnail */}
-              {cert.pdf && (
-                <div className="w-full h-full relative overflow-hidden">
-                  <PdfThumbnail url={cert.pdf} color={cert.color} />
-                  {/* Subtle scale on hover via CSS class on parent group */}
-                  <div
-                    className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                    style={{ pointerEvents: "none" }}
-                  />
-                </div>
-              )}
-
-              {/* Gradient overlay */}
-              <div
-                className="absolute inset-0"
-                style={{ background: "linear-gradient(to top, rgba(13,18,36,0.9) 0%, transparent 60%)" }}
-              />
-
-              {/* Emoji Badge */}
-              <div
-                className="absolute top-3 right-3 w-10 h-10 rounded-xl flex items-center justify-center text-xl z-10"
-                style={{
-                  background: "rgba(13, 18, 36, 0.8)",
-                  backdropFilter: "blur(8px)",
-                  border: `1px solid ${cert.color}30`,
-                }}
-              >
-                {cert.emoji}
+                {/* Quick Preview Button */}
+                {cert.image ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(cert)}
+                    aria-label={`Preview ${cert.title}`}
+                    className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-[#07090e]/80 backdrop-blur-md border border-white/15 text-slate-200 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <HiOutlineEye size={13} />
+                    <span>Preview</span>
+                  </button>
+                ) : (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${cert.title} PDF`}
+                    className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-[#07090e]/80 backdrop-blur-md border border-white/15 text-slate-200 hover:bg-white/15 hover:text-white transition-colors"
+                  >
+                    <HiOutlineArrowTopRightOnSquare size={13} />
+                    <span>PDF</span>
+                  </a>
+                )}
               </div>
-            </div>
 
-            {/* Content */}
-            <div className="p-5">
-              <h3 className="text-base font-bold text-white mb-3">{cert.title}</h3>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <HiCheckBadge size={14} style={{ color: issuerColors[cert.issuer] || cert.color }} />
+              {/* Content */}
+              <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors">
+                    {cert.title}
+                  </h3>
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
                   <span
-                    className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border"
                     style={{
-                      background: `${issuerColors[cert.issuer] || cert.color}15`,
-                      color: issuerColors[cert.issuer] || cert.color,
-                      border: `1px solid ${issuerColors[cert.issuer] || cert.color}30`,
+                      backgroundColor: `${issuerColor}12`,
+                      color: issuerColor,
+                      borderColor: `${issuerColor}30`,
                     }}
                   >
+                    <HiCheckBadge size={14} />
                     {cert.issuer}
                   </span>
+                  <span className="font-mono text-xs text-slate-500">
+                    {cert.date}
+                  </span>
                 </div>
-                <span className="text-xs" style={{ color: "#4a5568" }}>{cert.date}</span>
-              </div>
 
-              {cert.verifyUrl && (
-                <a
-                  href={cert.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex items-center justify-center gap-2 w-full py-2 rounded-lg text-xs font-semibold transition-all duration-300"
-                  style={{
-                    background: `${cert.color}18`,
-                    border: `1px solid ${cert.color}40`,
-                    color: cert.color,
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = `${cert.color}30`;
-                    e.currentTarget.style.boxShadow = `0 4px 15px ${cert.color}25`;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = `${cert.color}18`;
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
-                >
-                  <FaExternalLinkAlt size={10} />
-                  View Certificate
-                </a>
-              )}
-            </div>
-          </motion.div>
-        ))}
+                {cert.verifyUrl && (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl text-xs font-semibold bg-white/[0.04] border border-white/[0.08] text-slate-200 hover:bg-white/[0.08] hover:border-white/20 transition-colors"
+                  >
+                    <span>Open Credential</span>
+                    <HiOutlineArrowTopRightOnSquare size={13} />
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          );
+        })}
       </div>
+
+      {/* Lightbox Modal for Certificate Images */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-3xl w-full rounded-3xl overflow-hidden bg-[#0c1018] border border-white/15 shadow-2xl"
+            >
+              <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
+                <div>
+                  <h3 className="text-base font-bold text-white">
+                    {selectedCert.title}
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    {selectedCert.issuer} &middot; {selectedCert.date}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close preview"
+                  onClick={() => setSelectedCert(null)}
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/10 text-slate-300 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                >
+                  <HiXMark size={18} />
+                </button>
+              </div>
+              <div className="bg-black/40 p-3 sm:p-5 flex items-center justify-center max-h-[75vh]">
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.title}
+                  className="max-h-[68vh] w-auto rounded-xl object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

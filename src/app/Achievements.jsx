@@ -1,40 +1,43 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { FaExternalLinkAlt, FaTrophy, FaMedal, FaCode } from "react-icons/fa";
+import { FaTrophy, FaMedal, FaCode } from "react-icons/fa";
+import { HiOutlineArrowUpRight } from "react-icons/hi2";
 
 const achievements = [
   {
     icon: FaCode,
-    rank: null,
+    metric: "1414",
+    metricSub: "Max Rating",
     title: "LeetCode Contest Rating",
-    highlight: "1414 Max Rating",
+    highlight: "250+ DSA Problems Solved",
     description:
-      "Achieved a max LeetCode contest rating of 1414 by solving over 250+ DSA problems across LeetCode, demonstrating strong algorithmic thinking and problem-solving skills.",
+      "Achieved a peak LeetCode contest rating of 1414 by solving over 250+ algorithmic problems, sharpening data structures and problem-solving speed.",
     color: "#f59e0b",
     linkUrl: "https://leetcode.com/u/manikandan-e/",
-    linkLabel: "View Profile",
+    linkLabel: "View LeetCode Profile",
     tag: "Competitive Coding",
   },
   {
     icon: FaMedal,
-    rank: "2nd",
+    metric: "2nd",
+    metricSub: "of 30+ Teams",
     title: "Smart India Hackathon (SIH)",
-    highlight: "2nd Place — Internal Selections",
+    highlight: "Internal Selection Runner-Up",
     description:
-      "Secured 2nd place among 30+ teams from all departments in the internal selections for the Smart India Hackathon, India's largest national hackathon.",
-    color: "#a78bfa",
+      "Secured 2nd place among 30+ cross-departmental teams during the institutional selection rounds for India's largest national hackathon.",
+    color: "#818cf8",
     linkUrl: null,
     linkLabel: null,
     tag: "Hackathon",
   },
   {
     icon: FaTrophy,
-    rank: "3rd",
+    metric: "3rd",
+    metricSub: "of 10+ Teams",
     title: "Avantaa '24 Project Expo",
-    highlight: "3rd Place — Sri Krishna College",
+    highlight: "Sri Krishna College of Eng. & Tech.",
     description:
-      "Led a team to win 3rd place out of 10+ teams at the Avantaa '24 Project Expo (Sri Krishna College of Engineering & Technology) for prototyping 'Nexaid', an emergency assistance app.",
-    color: "#f97316",
+      "Led a team to win 3rd place at Avantaa '24 Project Expo for prototyping 'Nexaid', a rapid-response emergency assistance application.",
+    color: "#22d3ee",
     linkUrl:
       "https://drive.google.com/file/d/1QgYckKjmPnWaZJjkiiLg6qxR-kAff-ys/view",
     linkLabel: "View Certificate",
@@ -44,145 +47,126 @@ const achievements = [
 
 export default function Achievements() {
   return (
-    <div className="container mx-auto px-6">
-      {/* Header */}
+    <div className="max-w-6xl mx-auto px-6">
+      {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-14"
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.55 }}
+        className="mb-12"
       >
-        <p
-          className="text-sm font-mono uppercase tracking-widest mb-3"
-          style={{ color: "#a78bfa" }}
-        >
-          — Highlights
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 mb-3">
+          04 / Highlights
         </p>
-        <h2
-          className="text-4xl lg:text-5xl font-bold"
-          style={{
-            background: "linear-gradient(135deg, #ffffff, #fbbf24)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          Achievements
-        </h2>
-        <p
-          className="mt-6 max-w-xl mx-auto text-sm"
-          style={{ color: "#8892b0" }}
-        >
-          Milestones and recognitions earned through dedication, teamwork, and
-          technical excellence.
-        </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Key Achievements
+          </h2>
+          <p className="text-sm sm:text-base text-slate-400 max-w-md">
+            Recognitions earned through competitive programming, hackathons, and
+            collaborative product prototyping.
+          </p>
+        </div>
       </motion.div>
 
-      {/* Cards */}
-      <div className="flex flex-col gap-5 max-w-3xl mx-auto">
+      {/* Bento Grid */}
+      <div className="grid md:grid-cols-3 gap-5">
         {achievements.map((item, index) => {
           const Icon = item.icon;
           return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-              className="relative rounded-2xl overflow-hidden flex gap-5 p-5 group"
-              style={{
-                background: "rgba(13, 18, 36, 0.7)",
-                border: "1px solid rgba(255,255,255,0.06)",
-                backdropFilter: "blur(16px)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${item.color}40`;
-                e.currentTarget.style.boxShadow = `0 16px 48px ${item.color}18`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-                e.currentTarget.style.boxShadow = "none";
-              }}
+            <motion.article
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group"
             >
-              {/* Left accent bar */}
+              {/* Subtle Top Accent Bar */}
               <div
-                className="absolute left-0 top-0 bottom-0 w-0.5"
+                className="absolute top-0 left-0 right-0 h-[2px] opacity-80"
                 style={{
-                  background: `linear-gradient(180deg, ${item.color}, transparent)`,
+                  background: `linear-gradient(90deg, ${item.color}, transparent 75%)`,
                 }}
               />
 
-              {/* Icon column */}
-              <div className="flex-shrink-0 flex items-start pt-0.5">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{
-                    background: `${item.color}18`,
-                    border: `1px solid ${item.color}30`,
-                  }}
-                >
-                  {item.rank ? (
-                    <span
-                      className="font-black text-lg leading-none"
-                      style={{ color: item.color }}
-                    >
-                      {item.rank}
-                    </span>
-                  ) : (
-                    <Icon size={20} style={{ color: item.color }} />
-                  )}
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-grow min-w-0">
-                <div className="flex flex-wrap items-center gap-2 mb-1">
+              <div>
+                {/* Top Row: Tag & Icon */}
+                <div className="flex items-center justify-between gap-2 mb-6">
                   <span
-                    className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                    className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full border"
                     style={{
-                      background: `${item.color}18`,
+                      backgroundColor: `${item.color}12`,
                       color: item.color,
-                      border: `1px solid ${item.color}30`,
+                      borderColor: `${item.color}30`,
                     }}
                   >
                     {item.tag}
                   </span>
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center border"
+                    style={{
+                      backgroundColor: `${item.color}12`,
+                      borderColor: `${item.color}25`,
+                      color: item.color,
+                    }}
+                  >
+                    <Icon size={15} />
+                  </div>
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-0.5">
+                {/* Big Metric Callout */}
+                <div className="flex items-baseline gap-2.5 mb-4">
+                  <span
+                    className="text-4xl font-extrabold tracking-tight text-white"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {item.metric}
+                  </span>
+                  <span className="text-xs font-mono text-slate-400">
+                    {item.metricSub}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-white mb-1">
                   {item.title}
                 </h3>
                 <p
-                  className="text-xs font-semibold mb-2"
+                  className="text-xs font-medium mb-3"
                   style={{ color: item.color }}
                 >
                   {item.highlight}
                 </p>
-                <p className="text-xs leading-relaxed" style={{ color: "#8892b0" }}>
+                <p className="text-xs sm:text-sm leading-relaxed text-slate-400">
                   {item.description}
                 </p>
+              </div>
 
-                {item.linkUrl && (
+              {item.linkUrl ? (
+                <div className="mt-6 pt-4 border-t border-white/[0.06]">
                   <a
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold transition-all duration-200"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold transition-colors hover:text-white"
                     style={{ color: item.color }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.filter = "brightness(1.3)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.filter = "brightness(1)")
-                    }
                   >
-                    <FaExternalLinkAlt size={9} />
-                    {item.linkLabel}
+                    <span>{item.linkLabel}</span>
+                    <HiOutlineArrowUpRight size={14} />
                   </a>
-                )}
-              </div>
-            </motion.div>
+                </div>
+              ) : (
+                <div className="mt-6 pt-4 border-t border-white/[0.06]">
+                  <span className="text-xs font-mono text-slate-500">
+                    Institutional Recognition
+                  </span>
+                </div>
+              )}
+            </motion.article>
           );
         })}
       </div>
