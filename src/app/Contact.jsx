@@ -176,7 +176,7 @@ export default function Contact() {
                   Location
                 </p>
                 <p className="text-sm font-medium text-slate-200">
-                  Coimbatore, Tamil Nadu
+                  Bengaluru, karnataka
                 </p>
               </div>
             </div>

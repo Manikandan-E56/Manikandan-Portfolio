@@ -303,7 +303,7 @@ export default function App() {
                         </p>
                         <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
                           <HiOutlineMapPin size={12} className="text-cyan-400" />
-                          Coimbatore, India
+                          Bengaluru, India
                         </p>
                       </div>
                       <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-white/10 backdrop-blur-md border border-white/15 text-indigo-200">
