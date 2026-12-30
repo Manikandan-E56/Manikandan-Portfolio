@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaBootstrap, FaReact, FaMobileAlt } from "react-icons/fa";
 import { BsGithub, BsPuzzle, BsStars } from "react-icons/bs";
-import { SiBattledotnet, SiFigma, SiOpenai, SiPython } from "react-icons/si";
+import { SiBattledotnet, SiFigma, SiOpenai, SiPython, SiTensorflow } from "react-icons/si";
 import { RiRobot2Line } from "react-icons/ri";
 import {
   TbBrain,
@@ -28,14 +28,15 @@ import {
 } from "react-icons/hi2";
 
 const skills = [
-  { name: "LLM APIs", category: "AI Engineering", icon: SiOpenai, color: "#10b981" },
-  { name: "Prompt Engineering", category: "AI Engineering", icon: TbTerminal2, color: "#818cf8" },
-  { name: "RAG Pipelines", category: "AI Engineering", icon: TbDatabaseSearch, color: "#22d3ee" },
-  { name: "AI Agents & MCP", category: "AI Engineering", icon: RiRobot2Line, color: "#a855f7" },
-  { name: "LangChain", category: "AI Engineering", icon: TbNetwork, color: "#34d399" },
-  { name: "Vector DBs", category: "AI Engineering", icon: TbVectorBezier, color: "#f472b6" },
-  { name: "Python", category: "AI Engineering", icon: SiPython, color: "#facc15" },
-  { name: "Generative AI", category: "AI Engineering", icon: TbBrain, color: "#38bdf8" },
+  { name: "Machine Learning", category: "AI & ML", icon: SiTensorflow, color: "#fb923c" },
+  { name: "LLM APIs", category: "AI & ML", icon: SiOpenai, color: "#10b981" },
+  { name: "Prompt Engineering", category: "AI & ML", icon: TbTerminal2, color: "#818cf8" },
+  { name: "RAG Pipelines", category: "AI & ML", icon: TbDatabaseSearch, color: "#22d3ee" },
+  { name: "AI Agents & MCP", category: "AI & ML", icon: RiRobot2Line, color: "#a855f7" },
+  { name: "LangChain", category: "AI & ML", icon: TbNetwork, color: "#34d399" },
+  { name: "Vector DBs", category: "AI & ML", icon: TbVectorBezier, color: "#f472b6" },
+  { name: "Python", category: "AI & ML", icon: SiPython, color: "#facc15" },
+  { name: "Generative AI", category: "AI & ML", icon: TbBrain, color: "#38bdf8" },
   { name: "HTML 5", category: "Frontend", icon: AiFillHtml5, color: "#f97316" },
   { name: "CSS", category: "Frontend", icon: BiLogoCss3, color: "#3b82f6" },
   { name: "JavaScript", category: "Frontend", icon: BiLogoJavascript, color: "#eab308" },
@@ -55,7 +56,7 @@ const skills = [
 
 const skillCategories = [
   "All",
-  "AI Engineering",
+  "AI & ML",
   "Frontend",
   "Backend & Data",
   "Tools & Craft",
@@ -121,24 +122,27 @@ export default function About() {
             <p className="text-sm sm:text-base leading-relaxed text-slate-300 mb-5">
               I am a motivated and passionate{" "}
               <span className="text-white font-semibold">
-                Full Stack Developer
+                Full Stack Developer &amp; AI/ML Specialist
               </span>{" "}
-              with a strong interest in building scalable and user-friendly web
-              applications. I have hands-on experience in technologies like{" "}
+              focused on building intelligent, scalable, and user-friendly web
+              applications. I combine hands-on experience in{" "}
               <span className="text-indigo-300 font-medium">
-                React, ASP.NET Core, JavaScript, HTML,
+                React, ASP.NET Core, Node.js, JavaScript, HTML,
               </span>{" "}
               and{" "}
-              <span className="text-indigo-300 font-medium">CSS</span>. I enjoy
-              creating responsive and interactive user interfaces while also
-              working on efficient backend solutions.
+              <span className="text-indigo-300 font-medium">CSS</span> with
+              applied{" "}
+              <span className="text-cyan-300 font-medium">
+                AI/ML, LLM workflows, and RAG pipelines
+              </span>{" "}
+              to deliver responsive interfaces backed by smart, reliable systems.
             </p>
 
             <p className="text-sm sm:text-base leading-relaxed text-slate-400">
-              I am continuously improving my problem-solving and communication
-              skills to become a better developer. I am eager to learn new
-              technologies and adapt to industry trends, with the goal of
-              contributing to impactful software products.
+              I am continuously strengthening my algorithmic problem-solving,
+              model integration, and system design skills. Eager to adopt
+              emerging AI and web technologies, my goal is to ship impactful,
+              production-ready intelligent software.
             </p>
           </div>
 

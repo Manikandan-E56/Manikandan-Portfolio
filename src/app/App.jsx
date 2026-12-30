@@ -17,7 +17,7 @@ import profileImg from "../assets/Profile.png";
 
 const roles = [
   "Full Stack Engineer",
-  "AI Engineer",
+  "AI/ML Specialist",
   "Frontend Developer",
   "UI/UX Enthusiast",
   "React Specialist",
@@ -198,9 +198,10 @@ export default function App() {
               </div>
 
               <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9">
-                An enthusiastic developer focused on crafting clean, performant,
-                and accessible full-stack web applications—combining thoughtful
-                UI engineering with dependable backend architecture.
+                An AI/ML Specialist and Full Stack Developer focused on building
+                intelligent, clean, and scalable web applications—combining
+                applied machine learning, LLM workflows, and thoughtful UI
+                engineering with dependable backend architecture.
               </p>
 
               {/* CTA Group */}
