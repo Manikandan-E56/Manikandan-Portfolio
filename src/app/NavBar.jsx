@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenuAlt4, HiX, HiDownload } from "react-icons/hi";
-import cv from "../assets/files/Resume.pdf";
+
 
 const navLinks = [
   { name: "Home", href: "#Home", id: "Home" },
@@ -12,6 +12,7 @@ const navLinks = [
   { name: "Contact", href: "#Contact", id: "Contact" },
 ];
 
+const cv ='https://drive.google.com/file/d/1Ngk6DlvAWnhctqdNno3Sxof1EBjMvXVp/view?usp=sharing'
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

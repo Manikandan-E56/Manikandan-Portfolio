@@ -12,7 +12,7 @@ import Projects from "./Projects";
 import Certification from "./Certification";
 import Achievements from "./Achievements";
 import Contact from "./Contact";
-import cv from "../assets/files/Resume.pdf";
+
 import profileImg from "../assets/Profile.png";
 
 const roles = [
@@ -22,7 +22,7 @@ const roles = [
   "UI/UX Enthusiast",
   "React Specialist",
 ];
-
+const cv ="https://drive.google.com/file/d/1Ngk6DlvAWnhctqdNno3Sxof1EBjMvXVp/view?usp=sharing"
 function Typewriter() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
